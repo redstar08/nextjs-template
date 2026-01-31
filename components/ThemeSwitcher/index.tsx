@@ -1,10 +1,13 @@
 "use client";
 
 import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger } from "@heroui/react";
+import { useMount } from "ahooks";
 import { Laptop, Moon, Sun } from "lucide-react";
+
+import { useState } from "react";
+
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
 
 const themeIcons = {
   light: Sun,
@@ -12,19 +15,14 @@ const themeIcons = {
   system: Laptop,
 } as const;
 
-// Safe way to check if component is mounted (for SSR)
-function useIsMounted() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-}
-
 export function ThemeSwitcher() {
-  const mounted = useIsMounted();
-  const { theme, setTheme } = useTheme();
   const t = useTranslations("ThemeSwitcher");
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useMount(() => {
+    setMounted(true);
+  });
 
   if (!mounted) {
     return (
