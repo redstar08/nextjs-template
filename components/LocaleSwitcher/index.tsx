@@ -3,6 +3,7 @@
 import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger } from "@heroui/react";
 import { Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
 import { Locale, localeNames, locales } from "@/i18n/config";
@@ -10,6 +11,7 @@ import { setLocale } from "@/lib/actions/locale";
 
 export function LocaleSwitcher() {
   const currentLocale = useLocale();
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const t = useTranslations("LocaleSwitcher");
 
@@ -18,7 +20,7 @@ export function LocaleSwitcher() {
 
     startTransition(async () => {
       await setLocale(newLocale);
-      window.location.reload();
+      router.refresh();
     });
   };
 
